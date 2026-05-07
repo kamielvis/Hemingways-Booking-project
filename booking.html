@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Stay | Hemingways Retreat Kigali</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="booknow.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header>
+<nav class="navbar">
+
+<div class="logo">
+<img src="c:\Users\kami\Desktop\project pictures\logo.png.png" alt="Hotel Logo">
+<h3>Hemingways Retreat Kigali</h3>
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="rooms.html">Rooms</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="login.html">Login</a></li>
+</ul>
+ <script>
+function logout(){
+  localStorage.removeItem("loggedIn");
+  window.location.href = "login.html";
+}
+</script>
+<a href="#" class="logout-btn" onclick="logout()">Logout</a>
+
+<a href="booking.html" class="book-btn active">Book Now</a>
+
+</nav>
+</header>
+
+<!-- Booking Hero -->
+<section class="booking-hero">
+<div class="booking-overlay"></div>
+
+<div class="booking-hero-text">
+<h1>Reserve Your Stay</h1>
+<p>Luxury comfort begins with one reservation at Hemingways Retreat Kigali.</p>
+</div>
+</section>
+
+<!-- Booking Form Section -->
+<section class="booking-section">
+
+<div class="booking-box">
+
+<h2>Book Your Room</h2>
+<p class="booking-note">
+Complete the form below and continue to enquiry page.
+</p>
+
+<form onsubmit="saveBooking(event)">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<div class="double-input">
+
+<div>
+<label>Check In</label>
+<input type="date" required>
+</div>
+
+<div>
+<label>Check Out</label>
+<input type="date" required>
+</div>
+
+</div>
+
+<select required>
+<option value="">Select Room Type</option>
+<option>Single Room</option>
+<option>Double Room</option>
+<option>Executive Room</option>
+<option>VIP Suite</option>
+</select>
+
+<select required>
+<option value="">Number of Guests</option>
+<option>1 Guest</option>
+<option>2 Guests</option>
+<option>3 Guests</option>
+<option>4 Guests</option>
+</select>
+
+<textarea rows="5" placeholder="Special Requests"></textarea>
+
+<button type="submit">Continue</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- Contact Strip -->
+<section class="booking-contact-strip">
+
+<div class="contact-card">
+<h3>Need Immediate Help?</h3>
+<p>Call our reservations team: +250 788 000 000</p>
+</div>
+
+<div class="contact-card">
+<h3>Email Us</h3>
+<p>reservations@hemingwaysretreat.com</p>
+</div>
+
+</section>
+
+<!-- Footer -->
+<div class="copyright">
+© 2026 Hemingways Retreat Kigali. All Rights Reserved.
+</div>
+<script>
+function saveBooking(e){
+  e.preventDefault();
+
+  const booking = {
+    name: document.querySelector('input[type="text"]').value,
+    email: document.querySelector('input[type="email"]').value,
+    phone: document.querySelector('input[type="tel"]').value,
+    checkin: document.querySelectorAll('input[type="date"]')[0].value,
+    checkout: document.querySelectorAll('input[type="date"]')[1].value,
+    room: document.querySelectorAll('select')[0].value,
+    guests: document.querySelectorAll('select')[1].value,
+    requests: document.querySelector('textarea').value
+  };
+
+  // 🔥 CONNECTS TO ADMIN DASHBOARD
+  let bookings = JSON.parse(localStorage.getItem("allBookings")) || [];
+  bookings.push(booking);
+  localStorage.setItem("allBookings", JSON.stringify(bookings));
+
+  window.location.href = "enquiry.html";
+}
+</script>
+</body>
+</html>

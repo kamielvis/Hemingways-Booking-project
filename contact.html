@@ -1,0 +1,156 @@
+<!-- contact.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Hemingways Retreat Kigali</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+    <div id="notification" class="notification">
+✅ Message sent successfully!
+</div>
+
+<!-- Navbar -->
+<header>
+<nav class="navbar">
+
+<div class="logo">
+<img src="images/logo.png" alt="Hotel Logo">
+<h3>Hemingways Retreat Kigali</h3>
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="rooms.html">Rooms</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="contact.html" class="active">Contact</a></li>
+<li><a href="login.html">Login</a></li>
+</ul>
+
+<a href="booking.html" class="book-btn">Book Now</a>
+
+</nav>
+</header>
+
+<!-- Hero -->
+<section class="contact-hero">
+<div class="hero-overlay"></div>
+
+<div class="contact-hero-text">
+<h1>Contact Us</h1>
+<p>We are ready to make your stay unforgettable.</p>
+</div>
+</section>
+
+<!-- Contact Main -->
+<section class="contact-main">
+
+<!-- Left Form -->
+<div class="contact-form-box">
+
+<h2>Send Us a Message</h2>
+
+<form onsubmit="sendMessage(event)">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="tel" placeholder="Phone Number">
+
+<input type="text" placeholder="Subject">
+
+<textarea rows="6" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+<!-- Right Info -->
+<div class="contact-info-box">
+
+<h2>Get In Touch</h2>
+
+<div class="info-card">
+<h3>Phone</h3>
+<p>+250 788 000 000</p>
+</div>
+
+<div class="info-card">
+<h3>Email</h3>
+<p>info@hemingwaysretreat.com</p>
+</div>
+
+<div class="info-card">
+<h3>Address</h3>
+<p>Kigali, Rwanda</p>
+</div>
+
+<div class="info-card">
+<h3>Reception Hours</h3>
+<p>Open 24 Hours Daily</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Map -->
+<!-- LOCATION SECTION -->
+<section class="location-section">
+
+<h2>Our Location</h2>
+
+<div class="location-container">
+
+<!-- Map -->
+</div>
+
+<!-- Location Card -->
+<div class="location-card">
+
+<h3>Hemingways Retreat Kigali</h3>
+
+<p class="location-address">
+Kigali, Rwanda
+Peaceful luxury in the heart of the city
+</p>
+
+<div class="location-details">
+<p>📍 Prime city location</p>
+<p>📞 +250 787 785 595</p>
+<p>✉️ reservations.retreat@hemingways.co</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+<div class="copyright">
+© 2026 Hemingways Retreat Kigali. All Rights Reserved.
+</div>
+<script>
+function sendMessage(e){
+    e.preventDefault();
+
+    let notification = document.getElementById("notification");
+
+    notification.classList.add("show");
+
+    setTimeout(() => {
+        notification.classList.remove("show");
+    }, 3000);
+
+    e.target.reset();
+}
+</script>
+</body>
+</html>

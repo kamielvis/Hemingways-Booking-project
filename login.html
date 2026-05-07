@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to left,#f8f8f8,#6fad73);
+}
+
+/* Card */
+.card{
+    width:360px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+/* Logo image area */
+.logo{
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#1a73e8;
+}
+
+/* Login button */
+.login-btn{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom: 15PX;
+    background:#033111;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.login-btn:hover{
+    background:#53855d;
+}
+
+/* Google button */
+.google-btn{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.google-btn img{
+    width:20px;
+}
+
+/* Signup */
+.signup{
+    margin-top:15px;
+    font-size:13px;
+}
+
+.signup a{
+    color:#02290a;
+    text-decoration:none;
+}
+
+.eye{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+</style>
+<body>
+
+<div class="card">
+    <img src="images/logo.png.png" class="logo" alt="logo">
+
+    <h1>Get Started</h1>
+    <form onsubmit="handleLogin(event)">
+
+  <!-- Email -->
+    <input type="email" id="email" placeholder="Email" required>
+
+    <!-- Password -->
+     <div class="password-box">
+        <input type="password" id="password" placeholder="Password" required>
+        <span onclick="TogglePassword()" class="eye"></span>
+     </div>
+
+    <!-- Login button -->
+    <button class="login-btn">Login</button>
+    </form>
+   <div class="divider">
+    <span><h3>OR</h3></span>
+   </div>
+    <!-- Signup -->
+    <div class="signup">
+        Don't have an account? <a href="signup.html">Sign up</a>
+    </div>
+
+</div>
+<script>
+function handleLogin(e){
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+        alert("No account found. Please sign up first.");
+        return;
+    }
+
+    if(email === user.email && password === user.password){
+        alert("Login successful!");
+
+        // mark user as logged in
+        localStorage.setItem("loggedIn", "true");
+
+        window.location.href = "index.html";
+    } else {
+        alert("Invalid email or password");
+    }
+}
+</script>
+        </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard | Bookings</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f4f6f9;
+  padding:20px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+h1{
+  color:#333;
+}
+
+button{
+  padding:10px 15px;
+  border:none;
+  background:#0077ff;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#005fd1;
+}
+
+.table-container{
+  overflow-x:auto;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:900px;
+}
+
+th, td{
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid #eee;
+}
+
+th{
+  background:#0077ff;
+  color:white;
+}
+
+tr:hover{
+  background:#f1f7ff;
+}
+
+.delete-btn{
+  background:red;
+  padding:6px 10px;
+  border:none;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.empty{
+  text-align:center;
+  padding:30px;
+  color:#777;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bookings Dashboard</h1>
+  <button onclick="clearAll()">Clear All Bookings</button>
+</header>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Room</th>
+        <th>Check-in</th>
+        <th>Check-out</th>
+        <th>Guests</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="bookingTable"></tbody>
+  </table>
+</div>
+
+<script>
+function loadBookings(){
+  const table = document.getElementById('bookingTable');
+  table.innerHTML = '';
+
+  const bookings = JSON.parse(localStorage.getItem('allBookings')) || [];
+
+  if(bookings.length === 0){
+    table.innerHTML = `<tr><td colspan='8' class='empty'>No bookings yet</td></tr>`;
+    return;
+  }
+
+  bookings.forEach((b, index) => {
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td>${b.name}</td>
+      <td>${b.email}</td>
+      <td>${b.phone}</td>
+      <td>${b.room}</td>
+      <td>${b.checkin}</td>
+      <td>${b.checkout}</td>
+      <td>${b.guests}</td>
+      <td><button class='delete-btn' onclick='deleteBooking(${index})'>Delete</button></td>
+    `;
+
+    table.appendChild(row);
+  });
+}
+
+function deleteBooking(index){
+  let bookings = JSON.parse(localStorage.getItem('allBookings')) || [];
+  bookings.splice(index, 1);
+  localStorage.setItem('allBookings', JSON.stringify(bookings));
+  loadBookings();
+}
+
+function clearAll(){
+  if(confirm('Are you sure you want to delete all bookings?')){
+    localStorage.removeItem('allBookings');
+    loadBookings();
+  }
+}
+
+loadBookings();
+</script>
+
+</body>
+</html>
